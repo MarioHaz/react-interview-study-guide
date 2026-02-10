@@ -44,15 +44,40 @@ React re-renders components **when state or props change**. The rendering proces
 
 ### 4. Optimizing React Rendering
 
-#### 1. **Use `useMemo` and `useCallback`**
+#### 1. **Use `useMemo` (memoize values)**
+
+When it’s useful
+
+Expensive computations (filter, sort, heavy loops)
+
+Creating stable objects/arrays to prevent child rerenders
 
 Prevents unnecessary re-renders by memoizing values and functions.
 
 ```javascript
-import { useState, useMemo } from "react";
-
 function ExpensiveCalculation({ num }) {
-  const result = useMemo(() => num * 2, [num]);
+  const result = useMemo(() => {
+    // pretend heavy compute
+    let total = 0;
+    for (let i = 0; i < 1_000_000; i++) total += num * 2;
+    return total;
+  }, [num]);
+
+  return <p>Result: {result}</p>;
+}
+```
+
+#### 1. **Use `useCallback` (memoize functions)**
+
+```javascript
+function ExpensiveCalculation({ num }) {
+  const result = useMemo(() => {
+    // pretend heavy compute
+    let total = 0;
+    for (let i = 0; i < 1_000_000; i++) total += num * 2;
+    return total;
+  }, [num]);
+
   return <p>Result: {result}</p>;
 }
 ```
